@@ -1,53 +1,71 @@
 <script setup lang="ts">
-import DateDisplay from './components/DateDisplay.vue'
-import CalorieCard from './components/CalorieCard.vue'
-import QuickRecord from './components/QuickRecord.vue'
-import WaterIntake from './components/WaterIntake.vue'
-import BottomNav from './components/BottomNav.vue'
+import { RouterView } from 'vue-router'
 </script>
 
 <template>
-  <div class="home-page">
-    <header class="page-header">
-      <h1 class="page-title">日记</h1>
-    </header>
-
-    <main class="page-content">
-      <DateDisplay />
-      <CalorieCard />
-      <QuickRecord />
-      <WaterIntake />
-    </main>
-
-    <BottomNav />
-  </div>
+  <RouterView />
 </template>
 
-<style scoped>
-.home-page {
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #333;
+  background-color: #f5f7fa;
+}
+
+#app {
+  max-width: 430px;
+  margin: 0 auto;
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  background-color: #ffffff;
+  background-color: #fff;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+  position: relative;
 }
 
-.page-header {
-  padding: 20px 20px 10px;
-  background-color: #ffffff;
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
-.page-title {
-  font-size: 24px;
-  font-weight: 600;
-  color: #1a1a1a;
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
 }
 
-.page-content {
-  flex: 1;
-  padding: 10px 20px 80px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  overflow-y: auto;
+input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
 }
 </style>
