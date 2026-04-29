@@ -28,16 +28,14 @@ const router = createRouter({
   routes
 })
 
-router.beforeEach(async (to, _from, next) => {
+router.beforeEach(async (to) => {
   const authStore = useAuthStore()
   const requiresAuth = to.meta.requiresAuth !== false
 
   if (requiresAuth && !authStore.isAuthenticated) {
-    next({ name: 'Login' })
+    return { name: 'Login' }
   } else if ((to.name === 'Login' || to.name === 'Register') && authStore.isAuthenticated) {
-    next({ name: 'Home' })
-  } else {
-    next()
+    return { name: 'Home' }
   }
 })
 
